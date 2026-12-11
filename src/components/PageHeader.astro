@@ -1,23 +1,44 @@
 ---
+import ImageFigure from "./ImageFigure.astro";
+
 interface Props {
 	eyebrow?: string;
 	title: string;
 	intro: string;
+	image?: {
+		src: string | null;
+		alt?: string;
+		caption: string;
+		credit?: string;
+		license?: string;
+		source?: string;
+	};
 }
 
-const { eyebrow, title, intro } = Astro.props;
+const { eyebrow, title, intro, image } = Astro.props;
 ---
 
-<header class="page-header page-banner">
-	{eyebrow && <p class="eyebrow">{eyebrow}</p>}
-	<h1>{title}</h1>
-	<p class="page-header__intro">{intro}</p>
+<header class:list={["page-header", image && "page-header--with-image"]}>
+	<div class="page-header__content">
+		{eyebrow && <p class="eyebrow">{eyebrow}</p>}
+		<h1>{title}</h1>
+		<p class="page-header__intro">{intro}</p>
+	</div>
+	{image && <ImageFigure image={image} className="page-header__image" priority />}
 </header>
 
 <style>
 	.page-header {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: 2rem;
 		padding: 4.5rem max(6vw, calc((100vw - 1200px) / 2)) 3.5rem;
 		background: var(--color-cream);
+	}
+
+	.page-header--with-image {
+		grid-template-columns: minmax(0, 1.1fr) minmax(16rem, 0.9fr);
+		align-items: center;
 	}
 
 	.eyebrow {
@@ -51,6 +72,10 @@ const { eyebrow, title, intro } = Astro.props;
 	@media (max-width: 620px) {
 		.page-header {
 			padding: 3rem 1.25rem 2.5rem;
+		}
+
+		.page-header--with-image {
+			grid-template-columns: 1fr;
 		}
 	}
 </style>

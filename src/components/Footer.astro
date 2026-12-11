@@ -1,7 +1,15 @@
+---
+import ImageFigure from "./ImageFigure.astro";
+import { siteImages } from "../data/images.js";
+---
+
 <footer class="site-footer">
-	<div>
-		<a class="footer-brand" href="/">Kabankalan Tourism Guide</a>
-		<p>Sinulog stories, highland paths, and local heritage.</p>
+	<div class="footer-brand-block">
+		<div>
+			<a class="footer-brand" href="/">Kabankalan Tourism Guide</a>
+			<p>Sinulog stories, highland paths, and local heritage.</p>
+		</div>
+		<ImageFigure image={siteImages.cathedralNight} className="footer-image" />
 	</div>
 	<div class="footer-meta">
 		<span>Negros Occidental, Philippines</span>
@@ -12,18 +20,39 @@
 
 <style>
 	.site-footer {
-		display: flex;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(12rem, 0.4fr);
 		justify-content: space-between;
+		align-items: center;
 		gap: 2rem;
 		padding: 2.5rem max(6vw, calc((100vw - 1200px) / 2));
 		background: var(--footer-background);
 		color: var(--footer-foreground);
 	}
 
+	.footer-brand-block {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(10rem, 0.45fr);
+		align-items: center;
+		gap: 1.5rem;
+	}
+
 	.footer-brand {
 		color: white;
 		font-weight: 800;
 		text-decoration: none;
+	}
+
+	.footer-image :global(.image-figure__image) {
+		aspect-ratio: 16 / 8;
+	}
+
+	.footer-image :global(.image-figure__caption) {
+		color: var(--footer-muted);
+	}
+
+	.footer-image :global(.image-figure__caption a) {
+		color: var(--footer-foreground);
 	}
 
 	.site-footer p {
@@ -49,8 +78,12 @@
 
 	@media (max-width: 620px) {
 		.site-footer {
-			flex-direction: column;
+			grid-template-columns: 1fr;
 			padding: 2rem 1.25rem;
+		}
+
+		.footer-brand-block {
+			grid-template-columns: 1fr;
 		}
 
 		.footer-meta {

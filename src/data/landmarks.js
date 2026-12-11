@@ -1,3 +1,5 @@
+import { siteImages } from "./images.js";
+
 export const landmarks = [
 	{
 		slug: "mag-aso-falls",
@@ -6,7 +8,7 @@ export const landmarks = [
 		summary:
 			"A well-known natural attraction near Kabankalan. Check current access, weather, and safety guidance before travelling.",
 		highlights: ["Natural scenery", "Outdoor stop"],
-		visual: "falls",
+		image: siteImages.falls,
 	},
 	{
 		slug: "balicaocao-highland-resort",
@@ -15,7 +17,7 @@ export const landmarks = [
 		summary:
 			"A highland destination associated with Kabankalan. Confirm current facilities, hours, and transport with the venue.",
 		highlights: ["Highland views", "Leisure stop"],
-		visual: "highlands",
+		image: siteImages.balicaocao,
 	},
 	{
 		slug: "st-francis-xavier-cathedral",
@@ -24,7 +26,7 @@ export const landmarks = [
 		summary:
 			"A landmark for visitors interested in the city's faith and community life. Please be respectful during services and parish activities.",
 		highlights: ["Religious heritage", "City center"],
-		visual: "heritage",
+		image: siteImages.cathedral,
 	},
 	{
 		slug: "highland-cave-guide",
@@ -33,7 +35,7 @@ export const landmarks = [
 		summary:
 			"Ask the city or barangay tourism desk which highland caves are open to visitors. Confirm the cave name and arrange an authorized local guide before setting out.",
 		highlights: ["Ask before visiting", "Guide required"],
-		visual: "cave",
+		image: siteImages.cave,
 	},
 	{
 		slug: "kabankalan-city-government-center",
@@ -42,7 +44,7 @@ export const landmarks = [
 		summary:
 			"The city government center is a civic landmark. Check visitor access before entering government offices.",
 		highlights: ["Civic landmark", "Local orientation"],
-		visual: "city",
+		image: siteImages.governmentCenter,
 	},
 	{
 		slug: "central-philippines-state-university",
@@ -51,7 +53,7 @@ export const landmarks = [
 		summary:
 			"The university's main campus is in Kabankalan. Respect campus rules and check ahead before visiting.",
 		highlights: ["University campus", "Community life"],
-		visual: "campus",
+		image: siteImages.campus,
 	},
 	{
 		slug: "kabankalan-city-plaza",
@@ -60,6 +62,6 @@ export const landmarks = [
 		summary:
 			"A central outdoor stop for a relaxed walk and a glimpse of everyday city life.",
 		highlights: ["Open-air stop", "City center"],
-		visual: "plaza",
+		image: siteImages.plaza,
 	},
 ];

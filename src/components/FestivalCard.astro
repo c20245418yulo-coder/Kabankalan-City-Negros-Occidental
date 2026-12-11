@@ -1,4 +1,6 @@
 ---
+import ImageFigure from "./ImageFigure.astro";
+
 interface Props {
 	festival: {
 		slug: string;
@@ -6,6 +8,14 @@ interface Props {
 		kind: string;
 		timing: string;
 		summary: string;
+		image: {
+			src: string | null;
+			alt?: string;
+			caption: string;
+			credit?: string;
+			license?: string;
+			source?: string;
+		};
 	};
 }
 
@@ -13,9 +23,9 @@ const { festival } = Astro.props;
 ---
 
 <article class="festival-card" id={festival.slug}>
-	<div class="festival-card__date" aria-hidden="true">
-		<span>Annual</span>
-		<strong>Event</strong>
+	<div class="festival-card__media">
+		<ImageFigure image={festival.image} className="festival-card__image" />
+		<span class="festival-card__date">Annual celebration</span>
 	</div>
 	<div class="festival-card__body">
 		<p class="festival-card__kind">{festival.kind}</p>
@@ -28,8 +38,7 @@ const { festival } = Astro.props;
 <style>
 	.festival-card {
 		display: grid;
-		grid-template-columns: minmax(7rem, 0.42fr) 1fr;
-		min-height: 13rem;
+		grid-template-rows: auto 1fr;
 		overflow: hidden;
 		border: 1px solid var(--color-border);
 		border-radius: var(--radius-card);
@@ -37,32 +46,29 @@ const { festival } = Astro.props;
 		box-shadow: 0 12px 32px rgb(22 53 41 / 5%);
 	}
 
+	.festival-card__media {
+		position: relative;
+		padding: 0.65rem 0.65rem 0;
+	}
+
 	.festival-card__date {
-		display: grid;
-		align-content: center;
-		justify-items: center;
-		gap: 0.25rem;
-		padding: 1rem;
-		background: var(--surface-soft);
-		color: var(--color-green-dark);
-		text-align: center;
-	}
-
-	.festival-card__date span {
-		font-size: 0.7rem;
+		position: absolute;
+		top: 1.25rem;
+		left: 1.25rem;
+		padding: 0.45rem 0.7rem;
+		border-radius: 999px;
+		background: rgb(255 253 249 / 92%);
+		color: #49372d;
+		font-size: 0.68rem;
 		font-weight: 750;
-		letter-spacing: 0.1em;
-		text-transform: uppercase;
 	}
 
-	.festival-card__date strong {
-		font-family: var(--font-display);
-		font-size: 1.6rem;
-		font-weight: 600;
+	.festival-card__image {
+		height: 100%;
 	}
 
 	.festival-card__body {
-		padding: 1.25rem;
+		padding: 1rem 1.25rem 1.25rem;
 	}
 
 	.festival-card__kind {
@@ -97,17 +103,4 @@ const { festival } = Astro.props;
 		line-height: 1.65;
 	}
 
-	@media (max-width: 480px) {
-		.festival-card {
-			grid-template-columns: 1fr;
-		}
-
-		.festival-card__date {
-			grid-auto-flow: column;
-			justify-content: start;
-			justify-items: start;
-			gap: 0.5rem;
-			padding: 0.75rem 1.25rem;
-		}
-	}
 </style>

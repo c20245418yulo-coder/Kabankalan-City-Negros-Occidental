@@ -1,0 +1,55 @@
+const unavailable = (subject) => ({
+	src: null,
+	caption: `No verified photograph of ${subject} has been added yet.`,
+});
+
+export const siteImages = {
+	falls: {
+		src: "/images/mag-aso-falls.webp",
+		alt: "Mag-aso Falls in Kabankalan City, with cascades flowing into a forest pool.",
+		caption: "Mag-aso Falls, Kabankalan City.",
+		credit: "Godopeta7410 / Wikimedia Commons",
+		license: "CC BY-SA 4.0",
+		source: "https://commons.wikimedia.org/wiki/File:Mag-asoFallsKabankalanNegrosOcc.jpg",
+	},
+	fallsResort: {
+		src: "/images/mag-aso-resort.webp",
+		alt: "Visitors at the swimming pool of Mag-aso Waterfalls Resort.",
+		caption: "Mag-aso Waterfalls Resort; this is not a photograph of Balicaocao Highland Resort.",
+		credit: "Choi2451 / Wikimedia Commons",
+		license: "CC BY-SA 3.0",
+		source: "https://commons.wikimedia.org/wiki/File:Mag-aso_waterfalls_resort.jpg",
+	},
+	cave: {
+		src: "/images/mag-aso-cave.webp",
+		alt: "A small cave alcove at Mag-aso Falls, framed by rocks, plants, and falling water.",
+		caption: "A cave view at Mag-aso Falls; current access and safety conditions must be checked locally.",
+		credit: "Aaron Ruy Musa / Wikimedia Commons",
+		license: "CC BY-SA 4.0",
+		source: "https://commons.wikimedia.org/wiki/File:Caveman%27s_View.jpg",
+	},
+	cathedral: {
+		src: "/images/kabankalan-cathedral.webp",
+		alt: "The exterior of Saint Francis Xavier Cathedral in Kabankalan City.",
+		caption: "Saint Francis Xavier Cathedral, Kabankalan City.",
+		credit: "Joelaldor / Wikimedia Commons",
+		license: "CC BY-SA 4.0",
+		source: "https://commons.wikimedia.org/wiki/File:Kabankalan_City_Cathedral,_Negros_Occidental.jpg",
+	},
+	cathedralNight: {
+		src: "/images/kabankalan-cathedral-night.webp",
+		alt: "Aerial night view of Kabankalan City showing the cathedral.",
+		caption: "Kabankalan Cathedral at night; this is not a feast-day event photograph.",
+		credit: "HavenHost / Wikimedia Commons",
+		license: "CC BY-SA 4.0",
+		source: "https://commons.wikimedia.org/wiki/File:KabankalanAerialCathedral.jpg",
+	},
+	balicaocao: unavailable("Balicaocao Highland Resort"),
+	governmentCenter: unavailable("Kabankalan City Government Center"),
+	campus: unavailable("Central Philippines State University"),
+	plaza: unavailable("Kabankalan City Plaza"),
+	sinulog: unavailable("Sinulog de Kabankalan celebrations"),
+	udyakan: unavailable("Udyakan Festival celebrations"),
+	charterAnniversary: unavailable("Kabankalan Charter Anniversary celebrations"),
+	stFrancisFeast: unavailable("the Feast of St. Francis Xavier"),
+};

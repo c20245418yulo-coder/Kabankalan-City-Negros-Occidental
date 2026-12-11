@@ -3,6 +3,7 @@ import LandmarkCard from "../components/LandmarkCard.astro";
 import PageHeader from "../components/PageHeader.astro";
 import Section from "../components/Section.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { siteImages } from "../data/images.js";
 import { landmarks } from "../data/landmarks.js";
 ---
 
@@ -14,6 +15,7 @@ import { landmarks } from "../data/landmarks.js";
 		eyebrow="Heritage & landmarks"
 		title="From city landmarks to highland paths."
 		intro="Explore natural attractions, community landmarks, and heritage places in Kabankalan. Confirm site access, opening times, and local conditions before travelling."
+		image={siteImages.cathedralNight}
 	/>
 	<Section title="Places to explore" intro="Use these listings as a starting point. Entry, facilities, and access may change.">
 		<div class="card-grid">

@@ -1,9 +1,11 @@
 ---
 import FestivalCard from "../components/FestivalCard.astro";
+import ImageFigure from "../components/ImageFigure.astro";
 import LandmarkCard from "../components/LandmarkCard.astro";
 import Section from "../components/Section.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { festivals } from "../data/festivals.js";
+import { siteImages } from "../data/images.js";
 import { landmarks } from "../data/landmarks.js";
 
 const featuredLandmarks = landmarks.slice(0, 2);
@@ -29,11 +31,9 @@ const featuredFestival = festivals[0];
 				<a class="button button--text" href="/festivals">Meet the festivals <span aria-hidden="true">↗</span></a>
 			</div>
 		</div>
-		<div class="hero__art" aria-hidden="true">
-			<div class="hero__sun"></div>
-			<div class="hero__ridge hero__ridge--back"></div>
-			<div class="hero__ridge hero__ridge--front"></div>
-			<div class="hero__label">Highlands of southern Negros</div>
+		<div class="hero__art">
+			<ImageFigure image={siteImages.fallsResort} className="hero__image" priority />
+			<span class="hero__label">A Kabankalan nature stop</span>
 		</div>
 	</section>
 
@@ -45,14 +45,17 @@ const featuredFestival = festivals[0];
 		tone="soft"
 	>
 		<div class="overview-grid">
-			<p>
-				Use this guide to start planning: learn about local landmarks, discover the city's
-				cultural calendar, and check practical details before heading out. Event schedules,
-				site access, and facilities can change—confirm them with local sources.
-			</p>
-			<a class="overview-link" href="/visit">
-				Visitor information <span aria-hidden="true">→</span>
-			</a>
+			<div class="overview-grid__copy">
+				<p>
+					Use this guide to start planning: learn about local landmarks, discover the city's
+					cultural calendar, and check practical details before heading out. Event schedules,
+					site access, and facilities can change—confirm them with local sources.
+				</p>
+				<a class="overview-link" href="/visit">
+					Visitor information <span aria-hidden="true">→</span>
+				</a>
+			</div>
+			<ImageFigure image={siteImages.cathedralNight} className="overview-grid__image" />
 		</div>
 	</Section>
 
@@ -73,6 +76,7 @@ const featuredFestival = festivals[0];
 	</Section>
 
 	<section class="visit-banner reveal">
+		<ImageFigure image={siteImages.cathedralNight} className="visit-banner__image" />
 		<div>
 			<p class="eyebrow">Travel with care</p>
 			<h2>Good journeys begin with local guidance.</h2>
@@ -190,70 +194,58 @@ const featuredFestival = festivals[0];
 		position: relative;
 		align-self: stretch;
 		min-height: 23rem;
-		overflow: hidden;
-		border-radius: 48% 48% 1.5rem 1.5rem;
-		background: linear-gradient(180deg, #edc787 0%, #e8c89b 52%, #8b6a58 100%);
+		padding: 0.75rem;
+		border-radius: 1.5rem;
+		background: rgb(255 255 255 / 62%);
+		box-shadow: 0 24px 70px rgb(22 53 41 / 12%);
 	}
 
-	.hero__sun {
-		position: absolute;
-		top: 12%;
-		right: 17%;
-		width: 5.2rem;
-		aspect-ratio: 1;
-		border-radius: 50%;
-		background: #f7e4bd;
+	.hero__image {
+		height: 100%;
 	}
 
-	.hero__ridge {
-		position: absolute;
-		right: -10%;
-		bottom: -14%;
-		left: -10%;
-		height: 67%;
-		border-radius: 50% 50% 0 0;
-	}
-
-	.hero__ridge--back {
-		transform: translate(-8%, -20%) rotate(-8deg);
-		background: #927b85;
-	}
-
-	.hero__ridge--front {
-		transform: translate(10%, 8%) rotate(9deg);
-		background: #45445f;
+	.hero__image :global(.image-figure__image) {
+		height: 100%;
+		min-height: 20rem;
+		aspect-ratio: auto;
 	}
 
 	.hero__label {
 		position: absolute;
-		right: 1.2rem;
-		bottom: 1.2rem;
+		right: 1.25rem;
+		bottom: 4.8rem;
 		z-index: 1;
-		padding: 0.65rem 0.95rem;
-		border: 1px solid rgb(255 255 255 / 55%);
+		padding: 0.55rem 0.8rem;
+		border: 1px solid rgb(255 255 255 / 45%);
 		border-radius: 999px;
-		background: rgb(255 253 249 / 90%);
-		color: #49372d;
-		font-size: 0.8rem;
-		font-weight: 700;
+		background: rgb(30 29 36 / 72%);
+		color: white;
+		font-size: 0.75rem;
+		font-weight: 750;
+	}
+
+	.overview-grid__copy {
+		display: grid;
+		gap: 1rem;
+		align-content: center;
+	}
+
+	.overview-grid__image {
+		width: 100%;
 	}
 
 	.overview-grid {
 		display: grid;
-		grid-template-columns: 1fr auto;
-		gap: 2rem;
+		grid-template-columns: minmax(0, 1fr) minmax(16rem, 0.85fr);
+		gap: 2.5rem;
 		align-items: center;
 	}
 
-	.overview-grid p {
+	.overview-grid__copy p {
 		max-width: 55rem;
 		margin: 0;
 		color: var(--color-muted);
 		line-height: 1.8;
-	}
-
-	.overview-link {
-		white-space: nowrap;
 	}
 
 	.highlight-grid {
@@ -261,18 +253,6 @@ const featuredFestival = festivals[0];
 		grid-template-columns: repeat(3, minmax(0, 1fr));
 		gap: 1.25rem;
 		align-items: stretch;
-	}
-
-	.highlight-grid :global(.festival-card) {
-		grid-template-columns: 1fr;
-		grid-template-rows: auto 1fr;
-	}
-
-	.highlight-grid :global(.festival-card__date) {
-		grid-auto-flow: column;
-		justify-content: space-between;
-		justify-items: start;
-		padding: 0.8rem 1.25rem;
 	}
 
 	.page-links {
@@ -288,13 +268,25 @@ const featuredFestival = festivals[0];
 	}
 
 	.visit-banner {
-		display: flex;
+		display: grid;
+		grid-template-columns: minmax(12rem, 0.55fr) minmax(0, 1fr) auto;
 		align-items: center;
-		justify-content: space-between;
 		gap: 2rem;
 		padding: 3rem max(6vw, calc((100vw - 1200px) / 2));
 		background: var(--color-green-dark);
 		color: white;
+	}
+
+	.visit-banner__image {
+		width: 100%;
+	}
+
+	.visit-banner__image :global(.image-figure__caption) {
+		color: #e4e0e7;
+	}
+
+	.visit-banner__image :global(.image-figure__caption a) {
+		color: #f0c77f;
 	}
 
 	.visit-banner .eyebrow {
@@ -332,14 +324,16 @@ const featuredFestival = festivals[0];
 			min-height: 17rem;
 		}
 
-		.overview-grid,
 		.highlight-grid {
 			grid-template-columns: 1fr;
 		}
 
+		.overview-grid {
+			grid-template-columns: 1fr;
+		}
+
 		.visit-banner {
-			align-items: flex-start;
-			flex-direction: column;
+			grid-template-columns: 1fr;
 			padding: 2.5rem 1.25rem;
 		}
 	}

@@ -3,6 +3,7 @@ import FestivalCard from "../components/FestivalCard.astro";
 import PageHeader from "../components/PageHeader.astro";
 import Section from "../components/Section.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { siteImages } from "../data/images.js";
 import { festivals } from "../data/festivals.js";
 ---
 
@@ -15,6 +16,11 @@ import { festivals } from "../data/festivals.js";
 		title="A calendar filled with local spirit."
 		intro="From Sinulog to civic and parish celebrations, community events bring Kabankalan together. Dates and programs can change—confirm details through official city and parish announcements."
 	/>
+	<p class="photo-note">
+		Verified, freely reusable photographs of the Sinulog de Kabankalan and Udyakan events were
+		not available in the sources checked. Cards are marked "Authentic photograph unavailable"
+		until event photographs can be verified; no illustrations or unrelated festivals are used.
+	</p>
 	<Section title="Festivals & cultural calendar" intro="These annual celebrations are starting points for learning about local culture.">
 		<div class="festival-list">
 			{festivals.map((festival) => <FestivalCard festival={festival} />)}
@@ -58,6 +64,17 @@ import { festivals } from "../data/festivals.js";
 		gap: 1.25rem;
 	}
 
+	.photo-note {
+		margin: 1.5rem max(6vw, calc((100vw - 1200px) / 2)) 0;
+		padding: 1rem 1.25rem;
+		border-left: 4px solid var(--color-ochre);
+		border-radius: 0 0.5rem 0.5rem 0;
+		background: var(--surface-soft);
+		color: var(--color-muted);
+		font-size: 0.88rem;
+		line-height: 1.65;
+	}
+
 	.etiquette-grid {
 		display: grid;
 		grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -96,6 +113,10 @@ import { festivals } from "../data/festivals.js";
 		.festival-list,
 		.etiquette-grid {
 			grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+		}
+
+		.photo-note {
+			margin: 1rem 1.25rem 0;
 		}
 	}
 </style>

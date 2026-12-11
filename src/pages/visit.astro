@@ -1,8 +1,10 @@
 ---
 import ContactForm from "../components/ContactForm.astro";
+import ImageFigure from "../components/ImageFigure.astro";
 import PageHeader from "../components/PageHeader.astro";
 import Section from "../components/Section.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { siteImages } from "../data/images.js";
 ---
 
 <BaseLayout
@@ -13,37 +15,41 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 		eyebrow="Plan ahead"
 		title="Practical details for a better visit."
 		intro="Plan your route, check local conditions, and contact the tourism desk before travelling—especially for outdoor destinations and event days."
+		image={siteImages.falls}
 	/>
 	<Section title="Visitor information" intro="Travel information can change. Verify schedules and services close to your trip." tone="soft">
-		<div class="info-grid">
-			<article>
-				<span class="info-label">Getting here</span>
-				<h3>Travel by road</h3>
-				<p>
-					Reach Kabankalan by road from other Negros towns, including Bacolod and Dumaguete.
-					Check current bus schedules with operators and allow extra time for highland destinations.
-				</p>
-			</article>
-			<article>
-				<span class="info-label">When to visit</span>
-				<h3>Check the season</h3>
-				<p>
-					December to May is generally the drier season in much of the Philippines, but
-					conditions vary. Check PAGASA updates before visiting falls or caves.
-				</p>
-			</article>
-			<article>
-				<span class="info-label">Tourism desk</span>
-				<h3>Confirm office hours</h3>
-				<p>
-					Contact the City Government of Kabankalan before visiting to confirm the tourism
-					desk location, current office hours, and cave-guide arrangements. Tourism desk
-					hours are not verified in this guide.
-				</p>
-				<a href="https://kabankalancity.gov.ph/" target="_blank" rel="noreferrer">
-					Official city website <span aria-hidden="true">↗</span>
-				</a>
-			</article>
+		<div class="visitor-layout">
+			<div class="info-grid">
+				<article>
+					<span class="info-label">Getting here</span>
+					<h3>Travel by road</h3>
+					<p>
+						Reach Kabankalan by road from other Negros towns, including Bacolod and Dumaguete.
+						Check current bus schedules with operators and allow extra time for highland destinations.
+					</p>
+				</article>
+				<article>
+					<span class="info-label">When to visit</span>
+					<h3>Check the season</h3>
+					<p>
+						December to May is generally the drier season in much of the Philippines, but
+						conditions vary. Check PAGASA updates before visiting falls or caves.
+					</p>
+				</article>
+				<article>
+					<span class="info-label">Tourism desk</span>
+					<h3>Confirm office hours</h3>
+					<p>
+						Contact the City Government of Kabankalan before visiting to confirm the tourism
+						desk location, current office hours, and cave-guide arrangements. Tourism desk
+						hours are not verified in this guide.
+					</p>
+					<a href="https://kabankalancity.gov.ph/" target="_blank" rel="noreferrer">
+						Official city website <span aria-hidden="true">↗</span>
+					</a>
+				</article>
+			</div>
+			<ImageFigure image={siteImages.fallsResort} className="visitor-layout__image" />
 		</div>
 	</Section>
 	<Section title="Tourism inquiry & visitor feedback" intro="Ask a question or share feedback about your trip.">
@@ -54,8 +60,14 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 <style>
 	.info-grid {
 		display: grid;
-		grid-template-columns: repeat(3, minmax(0, 1fr));
-		gap: 1.25rem;
+		gap: 0.9rem;
+	}
+
+	.visitor-layout {
+		display: grid;
+		grid-template-columns: minmax(0, 1.1fr) minmax(15rem, 0.9fr);
+		align-items: center;
+		gap: 1.5rem;
 	}
 
 	.info-grid article {
@@ -99,7 +111,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 	}
 
 	@media (max-width: 760px) {
-		.info-grid {
+		.visitor-layout {
 			grid-template-columns: 1fr;
 		}
 	}
