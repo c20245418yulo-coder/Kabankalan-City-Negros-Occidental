@@ -1,0 +1,106 @@
+---
+import ContactForm from "../components/ContactForm.astro";
+import PageHeader from "../components/PageHeader.astro";
+import Section from "../components/Section.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+	title="Plan Your Visit | Kabankalan Tourism Guide"
+	description="Practical tips for planning a visit to Kabankalan City, Negros Occidental."
+>
+	<PageHeader
+		eyebrow="Plan ahead"
+		title="Practical details for a better visit."
+		intro="Plan your route, check local conditions, and contact the tourism desk before travelling—especially for outdoor destinations and event days."
+	/>
+	<Section title="Visitor information" intro="Travel information can change. Verify schedules and services close to your trip." tone="soft">
+		<div class="info-grid">
+			<article>
+				<span class="info-label">Getting here</span>
+				<h3>Travel by road</h3>
+				<p>
+					Reach Kabankalan by road from other Negros towns, including Bacolod and Dumaguete.
+					Check current bus schedules with operators and allow extra time for highland destinations.
+				</p>
+			</article>
+			<article>
+				<span class="info-label">When to visit</span>
+				<h3>Check the season</h3>
+				<p>
+					December to May is generally the drier season in much of the Philippines, but
+					conditions vary. Check PAGASA updates before visiting falls or caves.
+				</p>
+			</article>
+			<article>
+				<span class="info-label">Tourism desk</span>
+				<h3>Confirm office hours</h3>
+				<p>
+					Contact the City Government of Kabankalan before visiting to confirm the tourism
+					desk location, current office hours, and cave-guide arrangements. Tourism desk
+					hours are not verified in this guide.
+				</p>
+				<a href="https://kabankalancity.gov.ph/" target="_blank" rel="noreferrer">
+					Official city website <span aria-hidden="true">↗</span>
+				</a>
+			</article>
+		</div>
+	</Section>
+	<Section title="Tourism inquiry & visitor feedback" intro="Ask a question or share feedback about your trip.">
+		<ContactForm />
+	</Section>
+</BaseLayout>
+
+<style>
+	.info-grid {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 1.25rem;
+	}
+
+	.info-grid article {
+		padding: 1.5rem;
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-card);
+		background: var(--surface);
+	}
+
+	.info-label {
+		color: var(--color-green);
+		font-size: 0.8rem;
+		font-weight: 800;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+	}
+
+	h3 {
+		margin: 0.8rem 0 0.5rem;
+		color: var(--color-ink);
+		font-family: var(--font-display);
+		font-size: 1.3rem;
+		letter-spacing: -0.03em;
+	}
+
+	.info-grid p {
+		margin: 0;
+		color: var(--color-muted);
+		font-size: 0.92rem;
+		line-height: 1.7;
+	}
+
+	.info-grid a {
+		display: inline-block;
+		margin-top: 1rem;
+		color: var(--color-green-dark);
+		font-size: 0.88rem;
+		font-weight: 750;
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
+	}
+
+	@media (max-width: 760px) {
+		.info-grid {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

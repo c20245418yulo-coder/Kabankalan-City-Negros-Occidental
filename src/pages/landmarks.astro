@@ -1,0 +1,62 @@
+---
+import LandmarkCard from "../components/LandmarkCard.astro";
+import PageHeader from "../components/PageHeader.astro";
+import Section from "../components/Section.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { landmarks } from "../data/landmarks.js";
+---
+
+<BaseLayout
+	title="Places to Explore | Kabankalan Tourism Guide"
+	description="Browse places to explore in and around Kabankalan City, Negros Occidental."
+>
+	<PageHeader
+		eyebrow="Heritage & landmarks"
+		title="From city landmarks to highland paths."
+		intro="Explore natural attractions, community landmarks, and heritage places in Kabankalan. Confirm site access, opening times, and local conditions before travelling."
+	/>
+	<Section title="Places to explore" intro="Use these listings as a starting point. Entry, facilities, and access may change.">
+		<div class="card-grid">
+			{landmarks.map((landmark) => <LandmarkCard landmark={landmark} />)}
+		</div>
+	</Section>
+	<aside class="guide-note">
+		<strong>Planning a cave visit?</strong>
+		<p>
+			The exact cave site and current access should be confirmed locally. Arrange an authorized
+			barangay guide, follow safety instructions, and never enter a cave alone.
+		</p>
+	</aside>
+</BaseLayout>
+
+<style>
+	.card-grid {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 1.25rem;
+	}
+
+	.guide-note {
+		margin: 0 max(6vw, calc((100vw - 1200px) / 2)) 4rem;
+		padding: 1.25rem 1.5rem;
+		border-left: 4px solid var(--color-green);
+		background: var(--surface-soft);
+		color: var(--color-ink);
+	}
+
+	.guide-note p {
+		margin: 0.4rem 0 0;
+		color: var(--color-muted);
+		line-height: 1.65;
+	}
+
+	@media (max-width: 760px) {
+		.card-grid {
+			grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+		}
+
+		.guide-note {
+			margin: 0 1.25rem 3rem;
+		}
+	}
+</style>

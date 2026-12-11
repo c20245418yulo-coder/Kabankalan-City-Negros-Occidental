@@ -1,0 +1,145 @@
+---
+interface Props {
+	landmark: {
+		slug: string;
+		name: string;
+		category: string;
+		summary: string;
+		highlights: string[];
+		visual: string;
+	};
+}
+
+const { landmark } = Astro.props;
+---
+
+<article class="landmark-card reveal">
+	<div class:list={["landmark-card__visual", `landmark-card__visual--${landmark.visual}`]} aria-hidden="true">
+		<span>{landmark.category}</span>
+	</div>
+	<div class="landmark-card__body">
+		<p class="landmark-card__category">{landmark.category}</p>
+		<h3>{landmark.name}</h3>
+		<p class="landmark-card__summary">{landmark.summary}</p>
+		<ul aria-label={`${landmark.name} highlights`}>
+			{landmark.highlights.map((highlight) => <li>{highlight}</li>)}
+		</ul>
+		<a href={`/landmarks#${landmark.slug}`} aria-label={`Learn more about ${landmark.name}`}>
+			Explore place <span aria-hidden="true">→</span>
+		</a>
+	</div>
+</article>
+
+<style>
+	.landmark-card {
+		overflow: hidden;
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-card);
+		background: var(--surface);
+		box-shadow: 0 12px 32px rgb(22 53 41 / 5%);
+	}
+
+	.landmark-card__visual {
+		display: flex;
+		min-height: 10rem;
+		align-items: flex-end;
+		padding: 1rem;
+		background: linear-gradient(145deg, #a9d2c0, #e1ddb0);
+	}
+
+	.landmark-card__visual--highlands {
+		background: linear-gradient(145deg, #c7dfc8, #789d73);
+	}
+
+	.landmark-card__visual--falls {
+		background: linear-gradient(145deg, #b5dcd7, #5f9a8b);
+	}
+
+	.landmark-card__visual--city {
+		background: linear-gradient(145deg, #f1d5a5, #c7855f);
+	}
+
+	.landmark-card__visual--heritage {
+		background: linear-gradient(145deg, #e6c997, #987458);
+	}
+
+	.landmark-card__visual--cave {
+		background: linear-gradient(145deg, #aaa7b0, #514a5c);
+	}
+
+	.landmark-card__visual--campus {
+		background: linear-gradient(145deg, #d9c9a7, #8b977a);
+	}
+
+	.landmark-card__visual--plaza {
+		background: linear-gradient(145deg, #e7c89a, #c99455);
+	}
+
+	.landmark-card__visual span {
+		padding: 0.45rem 0.75rem;
+		border-radius: 999px;
+		background: rgb(255 255 255 / 88%);
+		color: var(--color-ink);
+		font-size: 0.72rem;
+		font-weight: 750;
+	}
+
+	.landmark-card__body {
+		padding: 1.25rem;
+	}
+
+	.landmark-card__category {
+		margin: 0 0 0.45rem;
+		color: var(--color-green);
+		font-size: 0.7rem;
+		font-weight: 800;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+	}
+
+	h3 {
+		margin: 0;
+		color: var(--color-ink);
+		font-family: var(--font-display);
+		font-size: 1.5rem;
+		font-weight: 600;
+		letter-spacing: -0.03em;
+	}
+
+	.landmark-card__summary {
+		min-height: 4.5rem;
+		margin: 0.65rem 0;
+		color: var(--color-muted);
+		font-size: 0.9rem;
+		line-height: 1.65;
+	}
+
+	ul {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.45rem;
+		margin: 0.9rem 0 1.2rem;
+		padding: 0;
+		list-style: none;
+	}
+
+	li {
+		padding: 0.35rem 0.55rem;
+		border-radius: 999px;
+		background: var(--surface-soft);
+		color: var(--color-ink);
+		font-size: 0.72rem;
+	}
+
+	a {
+		color: var(--color-green-dark);
+		font-size: 0.88rem;
+		font-weight: 750;
+		text-decoration: none;
+	}
+
+	a:hover {
+		text-decoration: underline;
+		text-underline-offset: 0.25em;
+	}
+</style>

@@ -1,0 +1,60 @@
+<footer class="site-footer">
+	<div>
+		<a class="footer-brand" href="/">Kabankalan Tourism Guide</a>
+		<p>Sinulog stories, highland paths, and local heritage.</p>
+	</div>
+	<div class="footer-meta">
+		<span>Negros Occidental, Philippines</span>
+		<a href="https://kabankalancity.gov.ph/" target="_blank" rel="noreferrer">Official city website <span aria-hidden="true">↗</span></a>
+		<span>© {new Date().getFullYear()} Kabankalan Tourism Guide</span>
+	</div>
+</footer>
+
+<style>
+	.site-footer {
+		display: flex;
+		justify-content: space-between;
+		gap: 2rem;
+		padding: 2.5rem max(6vw, calc((100vw - 1200px) / 2));
+		background: var(--footer-background);
+		color: var(--footer-foreground);
+	}
+
+	.footer-brand {
+		color: white;
+		font-weight: 800;
+		text-decoration: none;
+	}
+
+	.site-footer p {
+		margin: 0.5rem 0 0;
+		color: var(--footer-muted);
+		font-size: 0.9rem;
+	}
+
+	.footer-meta {
+		display: grid;
+		gap: 0.45rem;
+		align-content: center;
+		color: var(--footer-muted);
+		font-size: 0.8rem;
+		text-align: right;
+	}
+
+	.footer-meta a {
+		color: inherit;
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
+	}
+
+	@media (max-width: 620px) {
+		.site-footer {
+			flex-direction: column;
+			padding: 2rem 1.25rem;
+		}
+
+		.footer-meta {
+			text-align: left;
+		}
+	}
+</style>

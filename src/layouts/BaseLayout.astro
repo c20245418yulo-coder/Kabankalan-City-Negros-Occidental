@@ -1,0 +1,46 @@
+ ---
+import "../styles/global.css";
+import Footer from "../components/Footer.astro";
+import Header from "../components/Header.astro";
+
+interface Props {
+	title: string;
+	description: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/png" href="/images/kabankalan-sinulog-foundation-logo.png" />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="generator" content={Astro.generator} />
+		<meta name="description" content={description} />
+		<meta name="theme-color" content="#f5f0e7" />
+		<title>{title}</title>
+		<script is:inline>
+			const storedTheme = localStorage.getItem("kabankalan-theme");
+			const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+			document.documentElement.classList.toggle(
+				"dark",
+				storedTheme ? storedTheme === "dark" : prefersDark,
+			);
+		</script>
+	</head>
+	<body class="min-h-screen bg-alabaster font-sans text-umber transition-colors duration-300 dark:bg-umber dark:text-alabaster">
+		<a class="skip-link" href="#main-content">Skip to content</a>
+		<div class="scroll-progress" id="reading-progress" aria-hidden="true"></div>
+		<Header />
+		<main id="main-content">
+			<slot />
+		</main>
+		<Footer />
+		<script>
+			import "../scripts/theme.js";
+			import "../scripts/animations.js";
+		</script>
+	</body>
+</html>

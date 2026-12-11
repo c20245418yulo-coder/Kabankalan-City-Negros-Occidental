@@ -1,0 +1,151 @@
+---
+const links = [
+	{ href: "/", label: "Home" },
+	{ href: "/landmarks", label: "Heritage & landmarks" },
+	{ href: "/festivals", label: "Festivals" },
+	{ href: "/visit", label: "Visitor guide" },
+];
+
+const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
+---
+
+<header class="site-header">
+	<a class="brand" href="/" aria-label="Kabankalan Tourism Guide home">
+		<span class="brand__logo" aria-hidden="true"></span>
+		<span>Kabankalan<span class="brand__sub">Tourism Guide</span></span>
+	</a>
+	<nav aria-label="Main navigation">
+		{links.map((link) => (
+			<a href={link.href} aria-current={currentPath === link.href ? "page" : undefined}>
+				{link.label}
+			</a>
+		))}
+	</nav>
+	<button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to dark mode">
+		<svg viewBox="0 0 24 24" aria-hidden="true">
+			<path d="M12 3v2m0 14v2M3 12h2m14 0h2M5.64 5.64l1.42 1.42m9.88 9.88 1.42 1.42m0-12.72-1.42 1.42m-9.88 9.88-1.42 1.42" />
+			<circle cx="12" cy="12" r="4" />
+		</svg>
+		<span>Theme</span>
+	</button>
+</header>
+
+<style>
+	.site-header {
+		position: sticky;
+		top: 0;
+		z-index: 2;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 2rem;
+		padding: 1rem max(6vw, calc((100vw - 1200px) / 2));
+		border-bottom: 1px solid var(--color-border);
+		background: var(--surface);
+	}
+
+	.brand {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.65rem;
+		color: var(--color-ink);
+		font-weight: 800;
+		line-height: 1.1;
+		text-decoration: none;
+	}
+
+	.brand__logo {
+		display: block;
+		width: 3.5rem;
+		height: 3.5rem;
+		flex: 0 0 auto;
+		background: center / contain no-repeat
+			url("/images/kabankalan-sinulog-foundation-logo.png");
+	}
+
+	.brand__sub {
+		display: block;
+		margin-top: 0.2rem;
+		color: var(--color-muted);
+		font-size: 0.68rem;
+		font-weight: 600;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+	}
+
+	nav {
+		display: flex;
+		align-items: center;
+		gap: clamp(1rem, 3vw, 2rem);
+	}
+
+	nav a {
+		color: var(--color-ink);
+		font-size: 0.9rem;
+		font-weight: 650;
+		text-decoration: none;
+	}
+
+	nav a:hover {
+		color: var(--color-green);
+	}
+
+	nav a[aria-current="page"] {
+		color: var(--color-green-dark);
+		text-decoration: underline;
+		text-decoration-color: var(--color-green);
+		text-underline-offset: 0.4em;
+	}
+
+	.theme-toggle {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		padding: 0.55rem 0.75rem;
+		border: 1px solid var(--color-border);
+		border-radius: 999px;
+		background: transparent;
+		color: var(--color-ink);
+		font-size: 0.8rem;
+		font-weight: 700;
+		cursor: pointer;
+	}
+
+	.theme-toggle:hover {
+		background: var(--surface-soft);
+	}
+
+	.theme-toggle svg {
+		width: 1.1rem;
+		fill: none;
+		stroke: currentColor;
+		stroke-linecap: round;
+		stroke-width: 1.7;
+	}
+
+	@media (max-width: 620px) {
+		.site-header {
+			display: grid;
+			grid-template-columns: 1fr auto;
+			gap: 0.8rem 1rem;
+			padding: 1rem 1.25rem;
+		}
+
+		nav {
+			grid-column: 1 / -1;
+			grid-row: 2;
+			width: 100%;
+			gap: 0.6rem 1rem;
+			flex-wrap: wrap;
+		}
+
+		nav a {
+			font-size: 0.82rem;
+		}
+
+		.theme-toggle {
+			grid-column: 2;
+			grid-row: 1;
+		}
+	}
+</style>

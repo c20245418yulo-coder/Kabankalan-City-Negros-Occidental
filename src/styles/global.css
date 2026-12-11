@@ -1,0 +1,131 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+	--color-alabaster: #f5f0e7;
+	--color-umber: #49372d;
+	--color-ochre: #bd7d2c;
+	--color-indigo: #3e456f;
+	--font-sans: "DM Sans", "Segoe UI", sans-serif;
+	--font-display: "Manrope", "DM Sans", "Segoe UI", sans-serif;
+}
+
+:root {
+	color-scheme: light;
+	--color-ink: #49372d;
+	--color-muted: #74655b;
+	--color-green: #a56c25;
+	--color-green-dark: #3e456f;
+	--color-cream: #f5f0e7;
+	--color-border: #e4dbce;
+	--surface: #fffdf9;
+	--surface-soft: #eee8dd;
+	--footer-background: #3e456f;
+	--footer-foreground: #fffaf1;
+	--footer-muted: #ddd6cf;
+	--radius-card: 1rem;
+	font-family: var(--font-sans);
+	color: var(--color-ink);
+	background: var(--color-cream);
+	font-synthesis: none;
+	text-rendering: optimizeLegibility;
+}
+
+:root.dark {
+	color-scheme: dark;
+	--color-ink: #f5eee4;
+	--color-muted: #c9bdb2;
+	--color-green: #e3b15d;
+	--color-green-dark: #c3c9ff;
+	--color-cream: #242328;
+	--color-border: #4a454b;
+	--surface: #302e34;
+	--surface-soft: #38353d;
+	--footer-background: #191821;
+	--footer-foreground: #f5eee4;
+	--footer-muted: #c9bdb2;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+html {
+	scroll-behavior: smooth;
+}
+
+body {
+	min-width: 320px;
+	margin: 0;
+	background: var(--color-cream);
+	color: var(--color-ink);
+}
+
+a {
+	color: inherit;
+}
+
+button,
+input,
+textarea {
+	font: inherit;
+}
+
+:focus-visible {
+	outline: 3px solid #bd7d2c;
+	outline-offset: 3px;
+}
+
+.skip-link {
+	position: absolute;
+	top: 0.75rem;
+	left: 0.75rem;
+	z-index: 20;
+	transform: translateY(-160%);
+	padding: 0.7rem 1rem;
+	border-radius: 0.5rem;
+	background: var(--color-indigo);
+	color: white;
+}
+
+.skip-link:focus {
+	transform: translateY(0);
+}
+
+.scroll-progress {
+	position: fixed;
+	top: 0;
+	left: 0;
+	z-index: 30;
+	width: 100%;
+	height: 3px;
+	transform: scaleX(0);
+	transform-origin: left center;
+	background: var(--color-ochre);
+	pointer-events: none;
+}
+
+.dark .site-header,
+.dark .landmark-card,
+.dark .festival-card,
+.dark .contact-form,
+.dark .tips-grid article,
+.dark .contact-note {
+	background: var(--surface);
+}
+
+.dark .content-section--soft,
+.dark .landmark-card li {
+	background: var(--surface-soft);
+}
+
+.dark .festival-card__date {
+	background: #46414b;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+}

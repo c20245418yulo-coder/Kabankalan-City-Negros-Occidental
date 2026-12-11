@@ -1,16 +1,346 @@
 ---
+import FestivalCard from "../components/FestivalCard.astro";
+import LandmarkCard from "../components/LandmarkCard.astro";
+import Section from "../components/Section.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { festivals } from "../data/festivals.js";
+import { landmarks } from "../data/landmarks.js";
+
+const featuredLandmarks = landmarks.slice(0, 2);
+const featuredFestival = festivals[0];
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout
+	title="Kabankalan City | Sinulog & Highland Cave Guide"
+	description="Explore the heritage, festivals, highlands, and visitor essentials of Kabankalan City, Negros Occidental."
+>
+	<section class="hero">
+		<div class="hero__content">
+			<p class="eyebrow">Negros Occidental · Philippines</p>
+			<h1>Kabankalan <span>City</span></h1>
+			<p class="hero__tagline">Sinulog stories. Highland paths. A living local heritage.</p>
+			<p class="hero__intro">
+				Discover the city's festivals, landmarks, and highland cave experiences—guided by local knowledge and respect for community.
+			</p>
+			<div class="hero__actions">
+				<a class="button button--primary inline-flex items-center gap-2 rounded-full px-6 py-3 font-semibold text-white" href="/landmarks">
+					Explore landmarks <span aria-hidden="true">→</span>
+				</a>
+				<a class="button button--text" href="/festivals">Meet the festivals <span aria-hidden="true">↗</span></a>
+			</div>
+		</div>
+		<div class="hero__art" aria-hidden="true">
+			<div class="hero__sun"></div>
+			<div class="hero__ridge hero__ridge--back"></div>
+			<div class="hero__ridge hero__ridge--front"></div>
+			<div class="hero__label">Highlands of southern Negros</div>
+		</div>
+	</section>
+
+	<Section
+		id="overview"
+		eyebrow="Destination overview"
+		title="A city shaped by land and community."
+		intro="Kabankalan City sits in Negros Occidental, where local celebrations and highland landscapes make room for a slower, more thoughtful visit."
+		tone="soft"
+	>
+		<div class="overview-grid">
+			<p>
+				Use this guide to start planning: learn about local landmarks, discover the city's
+				cultural calendar, and check practical details before heading out. Event schedules,
+				site access, and facilities can change—confirm them with local sources.
+			</p>
+			<a class="overview-link" href="/visit">
+				Visitor information <span aria-hidden="true">→</span>
+			</a>
+		</div>
+	</Section>
+
+	<Section
+		id="highlights"
+		eyebrow="Featured highlights"
+		title="Start with these local stories."
+		intro="A first look at two landmarks and one celebration, drawn from the destination guide."
+	>
+		<div class="highlight-grid">
+			{featuredLandmarks.map((landmark) => <LandmarkCard landmark={landmark} />)}
+			<FestivalCard festival={featuredFestival} />
+		</div>
+		<div class="page-links">
+			<a class="section-link" href="/landmarks">Browse all landmarks <span aria-hidden="true">→</span></a>
+			<a class="section-link" href="/festivals">Explore the festival calendar <span aria-hidden="true">→</span></a>
+		</div>
+	</Section>
+
+	<section class="visit-banner reveal">
+		<div>
+			<p class="eyebrow">Travel with care</p>
+			<h2>Good journeys begin with local guidance.</h2>
+			<p>Check access, weather, event dates, and visitor etiquette before you go.</p>
+		</div>
+		<a class="button button--primary" href="/visit">Plan your visit <span aria-hidden="true">→</span></a>
+	</section>
+</BaseLayout>
+
+<style>
+	.hero {
+		position: relative;
+		display: grid;
+		grid-template-columns: 1.05fr 0.95fr;
+		align-items: center;
+		gap: 3rem;
+		min-height: 36rem;
+		padding: 4.5rem max(6vw, calc((100vw - 1200px) / 2));
+		overflow: hidden;
+		background: var(--color-cream);
+	}
+
+	.hero__content {
+		position: relative;
+		z-index: 1;
+		max-width: 42rem;
+	}
+
+	.eyebrow {
+		margin: 0 0 1rem;
+		color: var(--color-green);
+		font-size: 0.76rem;
+		font-weight: 800;
+		letter-spacing: 0.16em;
+		text-transform: uppercase;
+	}
+
+	h1 {
+		margin: 0;
+		color: var(--color-ink);
+		font-family: var(--font-display);
+		font-size: clamp(3.4rem, 8vw, 7rem);
+		font-weight: 700;
+		letter-spacing: -0.075em;
+		line-height: 0.94;
+	}
+
+	h1 span {
+		color: var(--color-green);
+	}
+
+	.hero__tagline {
+		margin: 1.2rem 0 0;
+		color: var(--color-green-dark);
+		font-family: var(--font-display);
+		font-size: clamp(1.05rem, 2vw, 1.35rem);
+		font-weight: 750;
+	}
+
+	.hero__intro {
+		max-width: 34rem;
+		margin: 0.8rem 0 0;
+		color: var(--color-muted);
+		font-size: 1.02rem;
+		line-height: 1.75;
+	}
+
+	.hero__actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 1.4rem;
+		margin-top: 2rem;
+	}
+
+	.button {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 0.6rem;
+		min-height: 3.2rem;
+		font-weight: 750;
+		text-decoration: none;
+	}
+
+	.button--primary {
+		padding: 0 1.4rem;
+		border-radius: 999px;
+		background: var(--color-green);
+		color: white;
+		transition: background 160ms ease, transform 160ms ease;
+	}
+
+	.button--primary:hover {
+		transform: translateY(-2px);
+		background: var(--color-green-dark);
+	}
+
+	.button--text,
+	.section-link,
+	.overview-link {
+		color: var(--color-green-dark);
+		text-decoration: none;
+		font-weight: 750;
+	}
+
+	.button--text:hover,
+	.section-link:hover,
+	.overview-link:hover {
+		text-decoration: underline;
+		text-underline-offset: 0.25em;
+	}
+
+	.hero__art {
+		position: relative;
+		align-self: stretch;
+		min-height: 23rem;
+		overflow: hidden;
+		border-radius: 48% 48% 1.5rem 1.5rem;
+		background: linear-gradient(180deg, #edc787 0%, #e8c89b 52%, #8b6a58 100%);
+	}
+
+	.hero__sun {
+		position: absolute;
+		top: 12%;
+		right: 17%;
+		width: 5.2rem;
+		aspect-ratio: 1;
+		border-radius: 50%;
+		background: #f7e4bd;
+	}
+
+	.hero__ridge {
+		position: absolute;
+		right: -10%;
+		bottom: -14%;
+		left: -10%;
+		height: 67%;
+		border-radius: 50% 50% 0 0;
+	}
+
+	.hero__ridge--back {
+		transform: translate(-8%, -20%) rotate(-8deg);
+		background: #927b85;
+	}
+
+	.hero__ridge--front {
+		transform: translate(10%, 8%) rotate(9deg);
+		background: #45445f;
+	}
+
+	.hero__label {
+		position: absolute;
+		right: 1.2rem;
+		bottom: 1.2rem;
+		z-index: 1;
+		padding: 0.65rem 0.95rem;
+		border: 1px solid rgb(255 255 255 / 55%);
+		border-radius: 999px;
+		background: rgb(255 253 249 / 90%);
+		color: #49372d;
+		font-size: 0.8rem;
+		font-weight: 700;
+	}
+
+	.overview-grid {
+		display: grid;
+		grid-template-columns: 1fr auto;
+		gap: 2rem;
+		align-items: center;
+	}
+
+	.overview-grid p {
+		max-width: 55rem;
+		margin: 0;
+		color: var(--color-muted);
+		line-height: 1.8;
+	}
+
+	.overview-link {
+		white-space: nowrap;
+	}
+
+	.highlight-grid {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 1.25rem;
+		align-items: stretch;
+	}
+
+	.highlight-grid :global(.festival-card) {
+		grid-template-columns: 1fr;
+		grid-template-rows: auto 1fr;
+	}
+
+	.highlight-grid :global(.festival-card__date) {
+		grid-auto-flow: column;
+		justify-content: space-between;
+		justify-items: start;
+		padding: 0.8rem 1.25rem;
+	}
+
+	.page-links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.4rem 2rem;
+		margin-top: 1.3rem;
+	}
+
+	.section-link {
+		display: inline-block;
+		margin-top: 1rem;
+	}
+
+	.visit-banner {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 2rem;
+		padding: 3rem max(6vw, calc((100vw - 1200px) / 2));
+		background: var(--color-green-dark);
+		color: white;
+	}
+
+	.visit-banner .eyebrow {
+		color: #f0c77f;
+	}
+
+	.visit-banner h2 {
+		max-width: 22ch;
+		margin: 0;
+		font-family: var(--font-display);
+		font-size: clamp(1.8rem, 4vw, 3rem);
+		letter-spacing: -0.045em;
+	}
+
+	.visit-banner p:not(.eyebrow) {
+		margin: 0.8rem 0 0;
+		color: #e4e0e7;
+		line-height: 1.65;
+	}
+
+	.visit-banner .button--primary {
+		flex: 0 0 auto;
+		background: #d49a46;
+		color: #231c24;
+	}
+
+	@media (max-width: 760px) {
+		.hero {
+			grid-template-columns: 1fr;
+			gap: 2rem;
+			padding: 4rem 1.25rem 2rem;
+		}
+
+		.hero__art {
+			min-height: 17rem;
+		}
+
+		.overview-grid,
+		.highlight-grid {
+			grid-template-columns: 1fr;
+		}
+
+		.visit-banner {
+			align-items: flex-start;
+			flex-direction: column;
+			padding: 2.5rem 1.25rem;
+		}
+	}
+</style>

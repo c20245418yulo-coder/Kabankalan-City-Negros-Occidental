@@ -1,0 +1,101 @@
+---
+import FestivalCard from "../components/FestivalCard.astro";
+import PageHeader from "../components/PageHeader.astro";
+import Section from "../components/Section.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { festivals } from "../data/festivals.js";
+---
+
+<BaseLayout
+	title="Festivals & Events | Kabankalan Tourism Guide"
+	description="Learn about celebrations and community events in Kabankalan City."
+>
+	<PageHeader
+		eyebrow="Culture & community"
+		title="A calendar filled with local spirit."
+		intro="From Sinulog to civic and parish celebrations, community events bring Kabankalan together. Dates and programs can change—confirm details through official city and parish announcements."
+	/>
+	<Section title="Festivals & cultural calendar" intro="These annual celebrations are starting points for learning about local culture.">
+		<div class="festival-list">
+			{festivals.map((festival) => <FestivalCard festival={festival} />)}
+		</div>
+	</Section>
+	<Section
+		id="visitor-etiquette"
+		title="Visitor etiquette & travel tips"
+		intro="Be a thoughtful guest at public celebrations, religious observances, and natural sites."
+		tone="soft"
+	>
+		<div class="etiquette-grid">
+			<article>
+				<span>01</span>
+				<h3>Respect worship and ceremony</h3>
+				<p>Dress appropriately at religious sites, keep voices low during services, and follow event staff directions.</p>
+			</article>
+			<article>
+				<span>02</span>
+				<h3>Ask before taking portraits</h3>
+				<p>Request permission before photographing performers, worshippers, and community members.</p>
+			</article>
+			<article>
+				<span>03</span>
+				<h3>Leave places as you found them</h3>
+				<p>Pack out rubbish, stay on marked routes, and avoid disturbing wildlife or cultural objects.</p>
+			</article>
+			<article>
+				<span>04</span>
+				<h3>Plan with local updates</h3>
+				<p>Check schedules, road conditions, and weather advisories before travelling to an event.</p>
+			</article>
+		</div>
+	</Section>
+</BaseLayout>
+
+<style>
+	.festival-list {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 1.25rem;
+	}
+
+	.etiquette-grid {
+		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: 1rem;
+	}
+
+	.etiquette-grid article {
+		padding: 1.3rem;
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-card);
+		background: var(--surface);
+	}
+
+	.etiquette-grid article > span {
+		color: var(--color-green);
+		font-size: 0.78rem;
+		font-weight: 800;
+		letter-spacing: 0.14em;
+	}
+
+	.etiquette-grid h3 {
+		margin: 1rem 0 0.5rem;
+		font-family: var(--font-display);
+		font-size: 1.15rem;
+		letter-spacing: -0.02em;
+	}
+
+	.etiquette-grid p {
+		margin: 0;
+		color: var(--color-muted);
+		font-size: 0.88rem;
+		line-height: 1.65;
+	}
+
+	@media (max-width: 760px) {
+		.festival-list,
+		.etiquette-grid {
+			grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+		}
+	}
+</style>

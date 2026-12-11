@@ -1,43 +1,66 @@
-# Astro Starter Kit: Minimal
+# Kabankalan City: Sinulog & Highland Cave Guide
 
-```sh
-npm create astro@latest -- --template minimal
-```
+A multi-page cultural heritage, tourism, and festival guide for Kabankalan City, Negros Occidental.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Features
 
-## 🚀 Project Structure
+- Four Astro routes: `/`, `/landmarks`, `/festivals`, and `/visit`
+- Reusable Astro components and data-driven landmark and festival cards
+- Tailwind CSS v4 with warm alabaster, umber, ochre, and indigo design tokens
+- Persistent light/dark theme preference (`localStorage`)
+- GSAP timelines, ScrollTrigger reveals, reduced-motion support, and a scroll progress bar
+- Responsive layouts and visitor guidance that asks guests to verify current schedules and access
 
-Inside of your Astro project, you'll see the following folders and files:
+## Project structure
 
 ```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+public/
+└── images/
+src/
+├── components/
+│   ├── Header.astro
+│   ├── Footer.astro
+│   ├── PageHeader.astro
+│   ├── Section.astro
+│   ├── LandmarkCard.astro
+│   ├── FestivalCard.astro
+│   └── ContactForm.astro
+├── data/
+│   ├── landmarks.js
+│   └── festivals.js
+├── layouts/
+│   └── BaseLayout.astro
+├── pages/
+│   ├── index.astro
+│   ├── landmarks.astro
+│   ├── festivals.astro
+│   └── visit.astro
+├── scripts/
+│   ├── animations.js
+│   └── theme.js
+└── styles/
+    └── global.css
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## Run locally
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+Requires Node.js 22.23.4 or newer.
 
-Any static assets, like images, can be placed in the `public/` directory.
+```sh
+npm install
+npm run dev
+npm run build
+```
 
-## 🧞 Commands
+The static production output is generated in `dist/` and can be deployed to Vercel.
 
-All commands are run from the root of the project, from a terminal:
+## Content and contact form
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+Landmark and festival access, dates, and programs can change. Confirm details through local organizers and the [City Government of Kabankalan](https://kabankalancity.gov.ph/) before visiting. The cave guide intentionally directs visitors to verify the exact site and arrange an authorized local guide.
 
-## 👀 Want to learn more?
+The visitor form is a front-end preview only; it does not transmit submissions. Do not enter real personal information. A delivery service and server-side validation must be added before collecting inquiries.
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+## Sources
+
+- [City Government of Kabankalan](https://kabankalancity.gov.ph/)
+- [Official city resolution for the 2025 Sinulog Festival](https://kabankalancity.gov.ph/sp-resolution-no-2024-570/)
