@@ -37,7 +37,11 @@ src/
 │   ├── index.astro
 │   ├── landmarks.astro
 │   ├── festivals.astro
-│   └── visit.astro
+│   ├── visit.astro
+│   ├── thanks.astro
+│   ├── error.astro
+│   └── api/
+│       └── contact.js
 ├── scripts/
 │   ├── animations.js
 │   └── theme.js
@@ -55,13 +59,31 @@ npm run dev
 npm run build
 ```
 
-The static production output is generated in `dist/` and can be deployed to Vercel.
+The Vercel adapter builds the server-rendered contact endpoint and the static site assets. Deploy the project through Vercel; `.vercel/` and `dist/` are generated build output.
 
 ## Content and contact form
 
 Landmark and festival access, dates, and programs can change. Confirm details through local organizers and the [City Government of Kabankalan](https://kabankalancity.gov.ph/) before visiting. The cave guide intentionally directs visitors to verify the exact site and arrange an authorized local guide.
 
-The visitor form is a front-end preview only; it does not transmit submissions. Do not enter real personal information. A delivery service and server-side validation must be added before collecting inquiries.
+The `/visit` form posts to the server-only `/api/contact` endpoint. The endpoint validates required fields, email format, message length, and a honeypot before sending with Resend. Successful submissions are redirected to `/thanks`; failures remain visible on the form. The API key is never sent to browser code.
+
+### Configure Resend locally
+
+Create a project-root `.env` (next to `package.json`) using `.env.example` as a template. Set:
+
+```env
+RESEND_API_KEY=re_your_actual_resend_api_key
+CONTACT_FROM_EMAIL=onboarding@resend.dev
+CONTACT_TO_EMAIL=c20245418.yulo@csav.edu.ph
+```
+
+Keep the real API key only in the ignored `.env`; never commit it. The Resend testing sender `onboarding@resend.dev` is restricted to recipients permitted by your Resend account. For other recipients or a custom sender, verify a sending domain in Resend and use an address on that verified domain as `CONTACT_FROM_EMAIL`.
+
+### Deploy to Vercel
+
+In **Vercel → Project → Settings → Environment Variables**, add `RESEND_API_KEY`, `CONTACT_FROM_EMAIL`, and `CONTACT_TO_EMAIL` for each environment you deploy (Production, Preview, and Development as applicable). Set `CONTACT_TO_EMAIL` to `c20245418.yulo@csav.edu.ph`. Do not add a `PUBLIC_` prefix to the API key. Redeploy after changing variables so the server function receives the updated settings.
+
+To test, restart the local dev server after editing `.env`, submit a test inquiry at `/visit`, and check the receiving inbox and spam folder for **New Tourism Inquiry - Kabankalan City Website**. A successful response means Resend accepted the email for delivery; verify actual inbox delivery separately. On Vercel, make the same test using the deployed `/visit` page after configuring the project variables.
 
 ## Images and attribution
 

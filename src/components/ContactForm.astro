@@ -1,24 +1,100 @@
-<form class="contact-form" data-contact-form>
+<form class="contact-form" action="/api/contact" method="POST" data-contact-form>
 	<p class="contact-form__note">
-		Share a question or suggestion. This exam version is a front-end preview and does not transmit messages.
+		Your inquiry will be emailed to the site contact. Please do not include sensitive personal information.
 	</p>
 	<div class="contact-form__fields">
 		<label>
 			<span>Your name <span aria-hidden="true">*</span></span>
-			<input name="name" autocomplete="name" required maxlength="80" />
+			<input name="name" autocomplete="name" required minlength="2" maxlength="80" />
 		</label>
 		<label>
 			<span>Email address <span aria-hidden="true">*</span></span>
 			<input name="email" type="email" autocomplete="email" required maxlength="254" />
 		</label>
 		<label class="contact-form__message">
+			<span>Subject <span aria-hidden="true">*</span></span>
+			<input name="subject" required maxlength="120" />
+		</label>
+		<label class="contact-form__message">
 			<span>Your question or feedback <span aria-hidden="true">*</span></span>
 			<textarea name="message" rows="4" required minlength="10" maxlength="1500"></textarea>
 		</label>
 	</div>
-	<button type="submit">Preview inquiry <span aria-hidden="true">→</span></button>
-	<p class="contact-form__status" data-contact-status aria-live="polite"></p>
+	<div class="contact-form__honeypot" aria-hidden="true">
+		<label>
+			Leave this field empty
+			<input name="website" tabindex="-1" autocomplete="off" />
+		</label>
+	</div>
+	<button type="submit" data-contact-submit>
+		<span data-contact-submit-label>Send inquiry</span>
+		<span aria-hidden="true">→</span>
+		<span class="contact-form__spinner" data-contact-spinner aria-hidden="true" hidden></span>
+	</button>
+	<p class="contact-form__status" data-contact-status aria-live="polite" role="status"></p>
 </form>
+
+<script>
+	const forms = document.querySelectorAll("[data-contact-form]");
+
+	forms.forEach((form) => {
+		form.addEventListener("submit", async (event) => {
+			event.preventDefault();
+
+			if (!(form instanceof HTMLFormElement) || !form.reportValidity()) return;
+
+			const status = form.querySelector("[data-contact-status]");
+			const button = form.querySelector("[data-contact-submit]");
+			const buttonLabel = form.querySelector("[data-contact-submit-label]");
+			const spinner = form.querySelector("[data-contact-spinner]");
+
+			if (
+				!(status instanceof HTMLElement) ||
+				!(button instanceof HTMLButtonElement) ||
+				!(buttonLabel instanceof HTMLElement) ||
+				!(spinner instanceof HTMLElement)
+			) {
+				return;
+			}
+
+			button.disabled = true;
+			button.setAttribute("aria-busy", "true");
+			buttonLabel.textContent = "Sending…";
+			spinner.hidden = false;
+			status.textContent = "Sending your inquiry…";
+			status.dataset.state = "sending";
+
+			try {
+				const response = await fetch(form.action, {
+					method: "POST",
+					headers: { Accept: "application/json" },
+					body: new FormData(form),
+				});
+				const result = await response.json().catch(() => null);
+
+				if (!response.ok || result?.ok !== true) {
+					throw new Error(
+						typeof result?.error === "string"
+							? result.error
+							: "Your inquiry could not be sent. Please try again later.",
+					);
+				}
+
+				window.location.assign("/thanks");
+			} catch (error) {
+				status.textContent =
+					error instanceof Error
+						? error.message
+						: "Your inquiry could not be sent. Please try again later.";
+				status.dataset.state = "error";
+				button.disabled = false;
+				button.removeAttribute("aria-busy");
+				buttonLabel.textContent = "Send inquiry";
+				spinner.hidden = true;
+			}
+		});
+	});
+</script>
 
 <style>
 	.contact-form {
@@ -91,10 +167,48 @@
 		background: var(--color-green-dark);
 	}
 
+	button:disabled {
+		cursor: wait;
+		opacity: 0.8;
+	}
+
+	.contact-form__honeypot {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip: rect(0, 0, 0, 0);
+		white-space: nowrap;
+	}
+
+	.contact-form__spinner {
+		display: inline-block;
+		width: 0.9rem;
+		height: 0.9rem;
+		border: 2px solid currentColor;
+		border-right-color: transparent;
+		border-radius: 50%;
+		animation: contact-spin 0.7s linear infinite;
+	}
+
+	.contact-form__spinner[hidden] {
+		display: none;
+	}
+
+	@keyframes contact-spin {
+		to {
+			transform: rotate(360deg);
+		}
+	}
+
 	.contact-form__status {
 		margin: 0.8rem 0 0;
 		color: var(--color-green-dark);
 		font-size: 0.85rem;
+	}
+
+	.contact-form__status[data-state="error"] {
+		color: #b42318;
 	}
 
 	@media (max-width: 480px) {
