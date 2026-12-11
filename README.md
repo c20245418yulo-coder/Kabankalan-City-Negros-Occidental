@@ -80,7 +80,7 @@ Only verified local photographs are shown. The reusable `ImageFigure.astro` comp
 | `kabankalan-government-center.webp` | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:KabankalanCityGovernmentCenter.jpg), Godopeta7410, CC BY-SA 4.0 | Kabankalan City Government Center |
 | `kabankalan-lions-arch.webp` | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:KabankalanCityLionsArch.jpg), Godopeta7410, CC BY-SA 4.0 | Kabankalan City Lion's Arch |
 
-The anniversary and St. Francis feast cards use the government center and cathedral respectively as local context, not as event photographs. The public-plaza card uses a Udyakan photo taken at the plaza, not an empty-plaza view. Central Philippines State University remains marked unavailable because a verified, reusable campus photo was not found. No illustrations remain in `public/images/`; the logo is retained.
+The anniversary and St. Francis feast cards use the government center and cathedral respectively as local context, not as event photographs. The public-plaza card uses a Udyakan photo taken at the plaza, not an empty-plaza view. No illustrations remain in `public/images/`; the logo is retained.
 
 ## Sources
 

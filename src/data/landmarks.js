@@ -56,15 +56,6 @@ export const landmarks = [
 		image: siteImages.lionsArch,
 	},
 	{
-		slug: "central-philippines-state-university",
-		name: "Central Philippines State University",
-		category: "Education & community",
-		summary:
-			"The university's main campus is in Kabankalan. Respect campus rules and check ahead before visiting.",
-		highlights: ["University campus", "Community life"],
-		image: siteImages.campus,
-	},
-	{
 		slug: "kabankalan-city-plaza",
 		name: "Kabankalan City Plaza",
 		category: "Public space",

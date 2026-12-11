@@ -68,7 +68,6 @@ export const siteImages = {
 		license: "CC BY-SA 4.0",
 		source: "https://commons.wikimedia.org/wiki/File:KabankalanCityLionsArch.jpg",
 	},
-	campus: unavailable("Central Philippines State University"),
 	plaza: {
 		src: "/images/udyakan-festival.webp",
 		alt: "Udyakan Festival performers in Kabankalan City Public Plaza.",
