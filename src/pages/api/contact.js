@@ -3,9 +3,9 @@ import { Resend } from "resend";
 export const prerender = false;
 
 const MAX_NAME_LENGTH = 80;
-const MAX_SUBJECT_LENGTH = 120;
 const MAX_MESSAGE_LENGTH = 1500;
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const EMAIL_SUBJECT = "New Tourism Inquiry - Kabankalan City Website";
 const RESPONSE_HEADERS = { "Content-Type": "application/json; charset=utf-8" };
 
 function jsonResponse(status, body) {
@@ -48,14 +48,13 @@ export async function POST({ request }) {
 
 	const name = getText(payload.name);
 	const email = getText(payload.email);
-	const subject = getText(payload.subject);
 	const message = getText(payload.message);
 
-	if (!name || !email || !subject || !message) {
+	if (!name || !email || !message) {
 		return jsonResponse(400, { ok: false, error: "Please complete all required fields." });
 	}
 
-	if (name.length > MAX_NAME_LENGTH || subject.length > MAX_SUBJECT_LENGTH) {
+	if (name.length > MAX_NAME_LENGTH) {
 		return jsonResponse(400, { ok: false, error: "One or more fields are too long." });
 	}
 
@@ -90,11 +89,11 @@ export async function POST({ request }) {
 			from: CONTACT_FROM_EMAIL,
 			to: CONTACT_TO_EMAIL,
 			replyTo: email,
-			subject: "New Tourism Inquiry - Kabankalan City Website",
+			subject: EMAIL_SUBJECT,
 			text: [
 				`Visitor Name: ${name}`,
 				`Visitor Email: ${email}`,
-				`Subject: ${subject}`,
+				`Subject: ${EMAIL_SUBJECT}`,
 				"",
 				"Message:",
 				message,
