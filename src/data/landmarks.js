@@ -47,6 +47,15 @@ export const landmarks = [
 		image: siteImages.governmentCenter,
 	},
 	{
+		slug: "kabankalan-city-lions-arch",
+		name: "Kabankalan City Lion's Arch",
+		category: "City landmark",
+		summary:
+			"A recognizable city gateway photographed along a Kabankalan street. Follow local road-safety rules when viewing or photographing it.",
+		highlights: ["City gateway", "Local landmark"],
+		image: siteImages.lionsArch,
+	},
+	{
 		slug: "central-philippines-state-university",
 		name: "Central Philippines State University",
 		category: "Education & community",

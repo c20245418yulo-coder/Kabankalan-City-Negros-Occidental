@@ -74,8 +74,13 @@ Only verified local photographs are shown. The reusable `ImageFigure.astro` comp
 | `mag-aso-cave.webp` | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Caveman%27s_View.jpg), Aaron Ruy Musa, CC BY-SA 4.0 | Cave view categorized at Mag-aso Falls; current access is unverified |
 | `kabankalan-cathedral.webp` | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Kabankalan_City_Cathedral,_Negros_Occidental.jpg), Joelaldor, CC BY-SA 4.0 | Saint Francis Xavier Cathedral |
 | `kabankalan-cathedral-night.webp` | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:KabankalanAerialCathedral.jpg), HavenHost, CC BY-SA 4.0 | Aerial night view of the cathedral |
+| `balicaocao-highland-resort.webp` | [Kabankalan City Tourism Office](https://kabankalancity.gov.ph/tourism/eco-tourism/), used with permission | Balicaocao Highland Resort |
+| `sinulog-celebration.webp` | [City Government of Kabankalan](https://kabankalancity.gov.ph/tourism/cultural-heritage/), used with permission | Sinulog sa Kabankalan performer |
+| `udyakan-festival.webp` | [City Government of Kabankalan](https://kabankalancity.gov.ph/tourism/cultural-heritage/), used with permission | Udyakan Festival performance at the city public plaza |
+| `kabankalan-government-center.webp` | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:KabankalanCityGovernmentCenter.jpg), Godopeta7410, CC BY-SA 4.0 | Kabankalan City Government Center |
+| `kabankalan-lions-arch.webp` | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:KabankalanCityLionsArch.jpg), Godopeta7410, CC BY-SA 4.0 | Kabankalan City Lion's Arch |
 
-No verified Balicaocao Highland Resort photo or Sinulog/Udyakan event photo could be bundled. Those cards, along with other unsourced locations and events, are marked unavailable. No illustrations remain in `public/images/`; the logo is retained.
+The anniversary and St. Francis feast cards use the government center and cathedral respectively as local context, not as event photographs. The public-plaza card uses a Udyakan photo taken at the plaza, not an empty-plaza view. Central Philippines State University remains marked unavailable because a verified, reusable campus photo was not found. No illustrations remain in `public/images/`; the logo is retained.
 
 ## Sources
 
